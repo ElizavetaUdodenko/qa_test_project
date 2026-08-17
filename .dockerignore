@@ -1,0 +1,13 @@
+.git
+.github
+.idea
+.pytest_cache
+.ruff_cache
+.venv
+.vscode
+__pycache__
+allure-results
+htmlcov
+pytest-report.xml
+*.egg-info
+*.pyc

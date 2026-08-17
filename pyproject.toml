@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qa_test_project"
+version = "0.1.0"
+description = "Black-box API test automation portfolio for the Stripe sandbox"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.0",
+    "requests>=2.32",
+]
+
+[dependency-groups]
+dev = [
+    "allure-pytest>=2.15",
+    "pytest>=8.3",
+    "pytest-cov>=5.0",
+    "pytest-xdist>=3.8.0",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+markers = [
+    "smoke: critical checks suitable for fast release validation",
+    "regression: broader functional and negative test coverage",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+format.quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,8 @@
+services:
+  tests:
+    build: .
+    env_file:
+      - .env
+    command: uv run --locked --no-sync pytest -v --alluredir=allure-results
+    volumes:
+      - .:/project
